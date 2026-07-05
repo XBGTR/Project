@@ -13,6 +13,9 @@
  *
  * Yalnizca standart oyun protokolu kullanilir: sunucunun her normal
  * istemciye zaten gonderdigi veri okunur. X-ray / hile / acik somurusu YOK.
+ *
+ * NOT: Bu dosyanin gomulu bir kopyasi minecraft_us_bulucu.py (tek dosya
+ * surumu) icinde de var; burada degisiklik yaparsan onu da guncelle.
  */
 
 const fs = require('fs');

@@ -54,6 +54,12 @@ Güncel Minecraft sürümüne canlı bağlanan bir botu saf Python'da güvenilir
   python us_bulucu.py
   ```
 
+### Tek dosya sürümü 📦
+Uygulamanın tamamı tek Python dosyası olarak da mevcut: **`minecraft_us_bulucu.py`**. Node işçi kodu dosyanın içine gömülüdür; ilk çalıştırmada betik yanına `us_bulucu_calisma/` klasörünü açar, işçiyi oraya çıkarır ve `npm install`'ı kendisi çalıştırır (Pillow eksikse onu da kurmayı dener). Python + Node.js kuruluysa tek komut yeter:
+```bash
+python minecraft_us_bulucu.py
+```
+
 İlk çalıştırmada sana sunucu adresi, port, bot kullanıcı adı, giriş türü ve tarama yarıçapı sorulur; cevaplar `ayarlar.json`'a kaydedilir. Ayarları değiştirmek için dosyayı elle düzenle ya da `python us_bulucu.py --ayarla` çalıştır.
 
 ### Giriş türü (auth)
