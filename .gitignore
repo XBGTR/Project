@@ -1,2 +1,12 @@
 __pycache__/
 *.pyc
+
+# Node.js (mineflayer iscisi)
+node_modules/
+package-lock.json
+
+# Us Bulucu ciktilari ve yerel ayarlar
+ayarlar.json
+bulunan_usler.csv
+bulunan_usler.json
+us_haritasi.png

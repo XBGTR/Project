@@ -1,0 +1,15 @@
+{
+  "name": "minecraft-us-bulucu",
+  "version": "1.0.0",
+  "description": "Minecraft canli sunucu us/stash bulucu - mineflayer isci katmani",
+  "private": true,
+  "main": "mc_worker.js",
+  "scripts": {
+    "start": "node mc_worker.js ayarlar.json"
+  },
+  "dependencies": {
+    "mineflayer": "^4.20.0",
+    "mineflayer-pathfinder": "^2.4.5",
+    "vec3": "^0.1.10"
+  }
+}
