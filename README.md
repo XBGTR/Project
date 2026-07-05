@@ -2,22 +2,23 @@
 
 Tek tuşla (**F6**) çalışan otomatik kazma programı. Açıkken karakter **sürekli ileri yürür** ve **önündeki bloğu kırar** (W + sol tık basılı tutulur). Aynı tuşa tekrar basınca durur.
 
-## Kurulum
+## Hızlı Başlangıç (tek tık)
 
-1. [Python 3](https://www.python.org/downloads/) kurulu olmalı (kurulumda "Add Python to PATH" seçeneğini işaretle).
-2. Gerekli kütüphaneyi kur:
+Tek gereksinim: [Python 3](https://www.python.org/downloads/) kurulu olmalı (kurulumda "Add Python to PATH" seçeneğini işaretle).
+
+- **Windows:** `BASLAT.bat` dosyasına çift tıkla. Gerekli kütüphaneyi kendisi kurar ve programı başlatır.
+- **Linux / macOS:** `./calistir.sh` çalıştır.
+
+## Elle Kurulum (isteğe bağlı)
 
 ```bash
 pip install -r requirements.txt
+python auto_miner.py
 ```
 
 ## Kullanım
 
-1. Programı başlat:
-
-```bash
-python auto_miner.py
-```
+1. Programı başlat (yukarıdaki yöntemlerden biriyle).
 
 2. Minecraft'a gir, kazmak istediğin yöne (bloğa) bak.
 3. **F6** → kazmayı başlat / durdur (aç–kapa)
