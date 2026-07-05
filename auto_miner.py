@@ -13,7 +13,7 @@ Kullanım:
   3. F6  -> kazmayı başlat / durdur (aç-kapa)
   4. F8  -> programdan tamamen çık
 
-Gereksinim:  pip install pynput
+Gereksinim: pynput (yoksa ilk çalıştırmada kendisi kurar)
 """
 
 import sys
@@ -22,9 +22,21 @@ import threading
 try:
     from pynput import keyboard, mouse
 except ImportError:
-    print("Hata: 'pynput' kütüphanesi bulunamadı.")
-    print("Kurmak için:  pip install pynput")
-    sys.exit(1)
+    print("Gerekli 'pynput' kütüphanesi bulunamadı, kuruluyor...")
+    import importlib
+    import subprocess
+    try:
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "pynput"])
+        importlib.invalidate_caches()
+        from pynput import keyboard, mouse
+    except Exception:
+        print()
+        print("Otomatik kurulum başarısız oldu.")
+        print("Elle kurmak için komut satırında şunu çalıştır:")
+        print("    pip install pynput")
+        input("Kapatmak için Enter'a bas...")
+        sys.exit(1)
+    print("Kurulum tamamlandı.\n")
 
 TOGGLE_KEY = keyboard.Key.f6  # kaz / dur (aç-kapa)
 EXIT_KEY = keyboard.Key.f8    # programdan çık
