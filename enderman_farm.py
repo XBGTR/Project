@@ -11,15 +11,15 @@ göstergesi vardır: her vuruştan sonra güç dolana kadar beklemezsen vuruş
 Bu program açıkken sol tıkı tam da güç %100 dolduğu anda basar; böylece
 enderman farmında her vuruş tam hasar verir ve elin yorulmaz.
 
-Ayrıca F6 ile başlattığın andan itibaren SAĞ TIK BASILI TUTULUR ve
-program kapanana (F8) kadar bırakılmaz. F6 ile duraklatmak yalnızca
-vuruşları durdurur; sağ tık basılı kalmaya devam eder.
+Ayrıca çalışırken SAĞ TIK BASILI TUTULUR. F6 ile duraklatınca her şey
+durur: vuruşlar kesilir ve sağ tık bırakılır. Tekrar F6'ya basınca
+ikisi de yeniden başlar.
 
 Kullanım:
   1. Bu betiği çalıştır:  python enderman_farm.py
   2. Minecraft'a geç, farmın öldürme noktasında durup endermanlara bak
-  3. F6  -> vuruşu başlat / durdur (sağ tık basılı tutulmaya başlar)
-  4. F8  -> programdan tamamen çık (sağ tık bırakılır)
+  3. F6  -> başlat / durdur (vuruşlar + sağ tık birlikte açılıp kapanır)
+  4. F8  -> programdan tamamen çık
 
 Gereksinim: pynput (yoksa ilk çalıştırmada kendisi kurar)
 """
@@ -81,7 +81,7 @@ def sag_kligi_bastir():
         if not sag_klik_basili:
             fare.press(mouse.Button.right)
             sag_klik_basili = True
-            print(">> Sağ tık basılı tutuluyor (program kapanana kadar bırakılmaz)")
+            print(">> Sağ tık basılı tutuluyor")
 
 
 def sag_kligi_birak():
@@ -116,7 +116,8 @@ def tus_basildi(tus):
     if tus == TOGGLE_KEY:
         if aktif.is_set():
             aktif.clear()
-            print(">> DURDU     (başlatmak için F6; sağ tık hâlâ basılı)")
+            sag_kligi_birak()
+            print(">> DURDU     (başlatmak için F6)")
         else:
             sag_kligi_bastir()
             aktif.set()
@@ -135,8 +136,8 @@ def main():
     print(" Minecraft Enderman Farmı - Tam Güçte Vuruş")
     print("=" * 50)
     print(f" Silah: {SILAH}  ->  vuruş aralığı {VURUS_ARALIGI:.3f} sn")
-    print(" F6 -> vuruşu başlat / durdur (başlarken sağ tık basılı tutulur)")
-    print(" F8 -> programdan çık (sağ tık bırakılır)")
+    print(" F6 -> başlat / durdur (vuruşlar + sağ tık birlikte)")
+    print(" F8 -> programdan çık")
     print()
     print(" Minecraft'ta öldürme noktasına geçip F6'ya bas.")
     print("=" * 50)

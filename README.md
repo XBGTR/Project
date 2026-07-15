@@ -3,7 +3,7 @@
 Bu depoda iki küçük yardımcı program var:
 
 1. **Otomatik Kazıcı** (`auto_miner.py`): Açıkken karakter **sürekli ileri yürür** ve **önündeki bloğu kırar** (W + sol tık basılı tutulur).
-2. **Enderman Farmı - Tam Güçte Vuruş** (`enderman_farm.py`): Kılıcın saldırı gücü (attack cooldown) **tam %100 dolduğu anda** otomatik sol tıklar. Minecraft 1.9+ sürümlerinde erken vuruş çok az hasar verir; bu program her vuruşun tam hasar vermesini sağlar (kılıç için 0.625 sn'de bir vuruş). Ayrıca F6 ile başlattığın andan itibaren **sağ tık basılı tutulur** ve program kapanana kadar bırakılmaz.
+2. **Enderman Farmı - Tam Güçte Vuruş** (`enderman_farm.py`): Kılıcın saldırı gücü (attack cooldown) **tam %100 dolduğu anda** otomatik sol tıklar. Minecraft 1.9+ sürümlerinde erken vuruş çok az hasar verir; bu program her vuruşun tam hasar vermesini sağlar (kılıç için 0.625 sn'de bir vuruş). Çalışırken ayrıca **sağ tık basılı tutulur**; F6 ile duraklatınca vuruşlar ve sağ tık birlikte durur.
 
 İkisi de **F6** ile açılıp kapanır, **F8** ile tamamen kapanır.
 
@@ -38,8 +38,8 @@ python enderman_farm.py   # enderman farmı vuruşçusu
 
 1. Programı başlat, Minecraft'a gir.
 2. Farmın öldürme noktasında dur, elinde kılıçla (Yağma/Looting III önerilir) endermanların geldiği yere nişan al.
-3. **F6** → vuruşu başlat / durdur (aç–kapa). Program sol tıkı tam güç dolduğunda basar; ilk başlatmayla birlikte sağ tık da basılı tutulmaya başlar. F6 ile duraklatmak yalnızca vuruşları durdurur, sağ tık basılı kalır.
-4. **F8** → programdan tamamen çık (sağ tık bırakılır)
+3. **F6** → başlat / durdur (aç–kapa). Açıkken sol tık tam güç dolduğunda basılır ve sağ tık basılı tutulur; duraklatınca ikisi de durur (sağ tık bırakılır).
+4. **F8** → programdan tamamen çık
 
 Farklı silah kullanıyorsan `enderman_farm.py` içindeki `SILAH` ayarını değiştir (kılıç, balta, trident için hazır değerler var).
 
