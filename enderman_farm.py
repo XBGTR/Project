@@ -11,11 +11,15 @@ göstergesi vardır: her vuruştan sonra güç dolana kadar beklemezsen vuruş
 Bu program açıkken sol tıkı tam da güç %100 dolduğu anda basar; böylece
 enderman farmında her vuruş tam hasar verir ve elin yorulmaz.
 
+Ayrıca F6 ile başlattığın andan itibaren SAĞ TIK BASILI TUTULUR ve
+program kapanana (F8) kadar bırakılmaz. F6 ile duraklatmak yalnızca
+vuruşları durdurur; sağ tık basılı kalmaya devam eder.
+
 Kullanım:
   1. Bu betiği çalıştır:  python enderman_farm.py
   2. Minecraft'a geç, farmın öldürme noktasında durup endermanlara bak
-  3. F6  -> vuruşu başlat / durdur (aç-kapa)
-  4. F8  -> programdan tamamen çık
+  3. F6  -> vuruşu başlat / durdur (sağ tık basılı tutulmaya başlar)
+  4. F8  -> programdan tamamen çık (sağ tık bırakılır)
 
 Gereksinim: pynput (yoksa ilk çalıştırmada kendisi kurar)
 """
@@ -66,6 +70,29 @@ fare = mouse.Controller()
 aktif = threading.Event()  # F6 ile açılıp kapanır
 cikis = threading.Event()  # F8 ile program biter
 
+sag_klik_kilidi = threading.Lock()
+sag_klik_basili = False
+
+
+def sag_kligi_bastir():
+    """Sağ tıkı basılı tutmaya başla (zaten basılıysa bir şey yapma)."""
+    global sag_klik_basili
+    with sag_klik_kilidi:
+        if not sag_klik_basili:
+            fare.press(mouse.Button.right)
+            sag_klik_basili = True
+            print(">> Sağ tık basılı tutuluyor (program kapanana kadar bırakılmaz)")
+
+
+def sag_kligi_birak():
+    """Basılı tutulan sağ tıkı bırak (basılı değilse bir şey yapma)."""
+    global sag_klik_basili
+    with sag_klik_kilidi:
+        if sag_klik_basili:
+            fare.release(mouse.Button.right)
+            sag_klik_basili = False
+            print(">> Sağ tık bırakıldı")
+
 
 def vurus_dongusu():
     """Güç her dolduğunda bir kez sol tıkla. time.monotonic ile takvimli
@@ -89,14 +116,16 @@ def tus_basildi(tus):
     if tus == TOGGLE_KEY:
         if aktif.is_set():
             aktif.clear()
-            print(">> DURDU     (başlatmak için F6)")
+            print(">> DURDU     (başlatmak için F6; sağ tık hâlâ basılı)")
         else:
+            sag_kligi_bastir()
             aktif.set()
             print(f">> VURUYOR   (her {VURUS_ARALIGI:.3f} sn'de bir; durdurmak için F6)")
 
     elif tus == EXIT_KEY:
         aktif.clear()
         cikis.set()
+        sag_kligi_birak()
         print("Çıkılıyor... İyi oyunlar!")
         return False  # dinleyiciyi durdurur, program biter
 
@@ -106,8 +135,8 @@ def main():
     print(" Minecraft Enderman Farmı - Tam Güçte Vuruş")
     print("=" * 50)
     print(f" Silah: {SILAH}  ->  vuruş aralığı {VURUS_ARALIGI:.3f} sn")
-    print(" F6 -> vuruşu başlat / durdur")
-    print(" F8 -> programdan çık")
+    print(" F6 -> vuruşu başlat / durdur (başlarken sağ tık basılı tutulur)")
+    print(" F8 -> programdan çık (sağ tık bırakılır)")
     print()
     print(" Minecraft'ta öldürme noktasına geçip F6'ya bas.")
     print("=" * 50)
@@ -121,6 +150,7 @@ def main():
         except KeyboardInterrupt:
             aktif.clear()
             cikis.set()
+            sag_kligi_birak()
             print("\nÇıkılıyor...")
 
 
