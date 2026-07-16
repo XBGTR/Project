@@ -1,0 +1,58 @@
+name: Uygulama Derle
+
+# Windows .exe ve Linux ikilisini derleyip is akisi ciktisi (artifact)
+# olarak yukler. Actions sekmesinden elle de baslatilabilir
+# (workflow_dispatch); surum etiketi (v*) itildiginde de calisir.
+on:
+  workflow_dispatch:
+  push:
+    branches: [master, main, "claude/control-circuit-simulations-xe3fen"]
+    tags: ["v*"]
+
+jobs:
+  testler:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: python -m pytest tests/ -q
+
+  windows-exe:
+    needs: testler
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: PyInstaller kur
+        run: pip install pyinstaller
+      - name: Derle
+        run: python -m PyInstaller --clean --noconfirm kumanda-sim.spec
+      - name: Dumansiz test (senaryo listesi)
+        run: python -m kumanda_sim.main --listele
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KumandaSimulatoru-windows
+          path: dist/KumandaSimulatoru.exe
+
+  linux-ikili:
+    needs: testler
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sistem Python + tkinter
+        run: sudo apt-get update && sudo apt-get install -y python3-tk python3-pip
+      - name: PyInstaller kur
+        run: python3 -m pip install --break-system-packages pyinstaller
+      - name: Derle
+        run: python3 -m PyInstaller --clean --noconfirm kumanda-sim.spec
+      - name: Dumansiz test
+        run: ./dist/KumandaSimulatoru --listele
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KumandaSimulatoru-linux
+          path: dist/KumandaSimulatoru

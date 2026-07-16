@@ -27,6 +27,23 @@ pip install .
 kumanda-sim
 ```
 
+### Tek Dosyalık Uygulama (.exe) Olarak
+
+Python kurulumu gerektirmeyen, çift tıklamayla açılan uygulama üretmek için:
+
+```
+Windows : uygulama_derle.bat   ->  dist\KumandaSimulatoru.exe
+Linux   : ./uygulama_derle.sh  ->  dist/KumandaSimulatoru
+```
+
+Betik, PyInstaller'ı kurup `kumanda-sim.spec` tanımıyla tüm senaryoları
+gömülü tek dosya üretir; çıkan dosya başka bilgisayarlara kopyalanabilir.
+Ayrıca her push'ta GitHub Actions (`Uygulama Derle` iş akışı) Windows .exe
+ve Linux ikilisini derleyip **Actions → ilgili koşum → Artifacts**
+bölümüne yükler; oradan indirebilirsiniz. (İkili hangi işletim sisteminde
+derlendiyse orada çalışır: .exe için Windows'ta derleyin ya da Actions
+çıktısını kullanın.)
+
 GUI'siz (komut satırı) demo koşumu:
 
 ```bash
