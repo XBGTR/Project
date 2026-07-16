@@ -21,6 +21,10 @@ BASLAT.bat
 
 # ya da doğrudan
 python -m kumanda_sim.main
+
+# ya da pip ile kurup
+pip install .
+kumanda-sim
 ```
 
 GUI'siz (komut satırı) demo koşumu:
@@ -51,6 +55,8 @@ python -m kumanda_sim.main --kos 7 --csv sinyaller.csv
 * **Kumanda Paneli**: butonlara fareyle *basılı tutun* — gerçek buton gibi
   davranır (bırakınca döner). `▶ Başlat` ile simülasyon saatini akıtın,
   `⏭ Tek Adım` ile 50 ms'lik adımlarla ilerleyin.
+* **Kısayollar**: `Boşluk` başlat/duraklat, `F2` tek adım, `F5` sıfırla;
+  şema üzerinde fare tekerleğiyle kaydırma.
 * **Kumanda Şeması** sekmesi: faza bağlı hatlar kırmızı, nötre bağlı hatlar
   mavi, ölü hatlar gri çizilir; kontaklar açılıp kapanır, bobinler dolgu
   rengiyle çekili durumunu gösterir.

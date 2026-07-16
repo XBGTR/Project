@@ -100,21 +100,24 @@ class EditorPenceresi(tk.Toplevel):
         if tip != "sec":
             self._yerlestir(tip, olay.x, olay.y)
             return
-        # sec modunda: uc mu, ray mi, govde mi?
-        for oge in self.canvas.find_overlapping(olay.x - 3, olay.y - 3,
-                                                olay.x + 3, olay.y + 3):
-            etiketler = self.canvas.gettags(oge)
-            for et in etiketler:
-                if et.startswith("uc:"):
-                    _, ad, uc = et.split(":")
-                    self._uc_secildi(ad, uc)
-                    return
-                if et.startswith("ray:"):
-                    self._ray_secildi(et.split(":")[1])
-                    return
-                if et.startswith("govde:"):
-                    self._surukleme = (et.split(":")[1], olay.x, olay.y)
-                    return
+        # sec modunda: uc mu, ray mi, govde mi? (uc > ray > govde onceligi)
+        uc_vurusu = ray_vurusu = govde_vurusu = None
+        for oge in self.canvas.find_overlapping(olay.x - 4, olay.y - 4,
+                                                olay.x + 4, olay.y + 4):
+            for et in self.canvas.gettags(oge):
+                if et.startswith("uc:") and uc_vurusu is None:
+                    uc_vurusu = et
+                elif et.startswith("ray:") and ray_vurusu is None:
+                    ray_vurusu = et
+                elif et.startswith("govde:") and govde_vurusu is None:
+                    govde_vurusu = et
+        if uc_vurusu:
+            _, ad, uc = uc_vurusu.split(":")
+            self._uc_secildi(ad, uc)
+        elif ray_vurusu:
+            self._ray_secildi(ray_vurusu.split(":")[1])
+        elif govde_vurusu:
+            self._surukleme = (govde_vurusu.split(":")[1], olay.x, olay.y)
 
     def _yerlestir(self, tip, x, y):
         ad = simpledialog.askstring("Eleman adı", "Ad:",

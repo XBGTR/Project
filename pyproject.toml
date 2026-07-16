@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kumanda-sim"
+version = "1.0.0"
+description = "Kontaktör-röle temelli motor kumanda devrelerinin eğitim amaçlı simülatörü"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["kumanda devresi", "kontaktör", "simülasyon", "elektrik", "eğitim"]
+
+[project.scripts]
+kumanda-sim = "kumanda_sim.main:main"
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+include = ["kumanda_sim*"]
+
+[tool.setuptools.package-data]
+kumanda_sim = ["senaryolar/*.kdev.json"]

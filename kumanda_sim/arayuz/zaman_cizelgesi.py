@@ -37,6 +37,7 @@ class ZamanCizelgesi:
 
     def ciz(self, sim):
         c = self.canvas
+        c.update_idletasks()
         c.delete("all")
         adlar = _sirali_adlar(sim.devre)
         if not adlar:

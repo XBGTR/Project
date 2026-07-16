@@ -36,6 +36,18 @@ class Uygulama(tk.Tk):
             self.liste.selection_set(0)
             self._senaryo_yukle(0)
 
+        # klavye kisayollari (odak metin kutusundayken karismasin)
+        self.bind("<space>", self._kisayol(self._baslat_durdur))
+        self.bind("<F2>", self._kisayol(self._tek_adim))
+        self.bind("<F5>", self._kisayol(self._sifirla))
+
+    def _kisayol(self, islev):
+        def sarici(olay):
+            if isinstance(self.focus_get(), tk.Text):
+                return
+            islev()
+        return sarici
+
     # ================= kurulum =================
     def _kur(self):
         ana = ttk.PanedWindow(self, orient="horizontal")
@@ -78,6 +90,15 @@ class Uygulama(tk.Tk):
             hs.grid(row=1, column=0, sticky="ew")
             cerceve.rowconfigure(0, weight=1)
             cerceve.columnconfigure(0, weight=1)
+
+            def tekerlek(olay, c=canvas):
+                if olay.num == 4 or olay.delta > 0:
+                    c.yview_scroll(-2, "units")
+                else:
+                    c.yview_scroll(2, "units")
+            canvas.bind("<MouseWheel>", tekerlek)   # Windows/macOS
+            canvas.bind("<Button-4>", tekerlek)     # X11
+            canvas.bind("<Button-5>", tekerlek)
             return cerceve, canvas
 
         c1, self.sema_canvas = kaydirmali_canvas(self.sekmeler)
@@ -166,6 +187,8 @@ class Uygulama(tk.Tk):
     def devre_kur(self, devre):
         """Verilen devreyi simulasyona al (editor de cagirir)."""
         self.kosuyor = False
+        self.title(f"Kumanda Devresi Simülatörü — {devre.ad}" if devre.ad
+                   else "Kumanda Devresi Simülatörü")
         self.baslat_dugmesi.configure(text="▶ Başlat")
         self.sim = Simulator(devre, dt=DT)
         self.yerlesim = yerlesim_hesapla(devre)
