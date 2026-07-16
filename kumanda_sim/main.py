@@ -45,7 +45,24 @@ def basliksiz_kos(no, sure, csv_yolu=None):
         print(f"\nSinyal geçmişi yazıldı: {csv_yolu}")
 
 
+def _konsolu_hazirla():
+    """Windows konsolu (cp1252 vb.) Türkçe karakterlerde çökmesin;
+    pencereli (konsolsuz) derlemede stdout hiç olmayabilir."""
+    import io, os
+    for ad in ("stdout", "stderr"):
+        akis = getattr(sys, ad)
+        if akis is None:
+            setattr(sys, ad, io.TextIOWrapper(
+                open(os.devnull, "wb"), encoding="utf-8"))
+        elif hasattr(akis, "reconfigure"):
+            try:
+                akis.reconfigure(errors="replace")
+            except (ValueError, OSError):
+                pass
+
+
 def main(argv=None):
+    _konsolu_hazirla()
     parser = argparse.ArgumentParser(
         prog="kumanda_sim", description="Kumanda devresi simülatörü")
     parser.add_argument("--listele", action="store_true",

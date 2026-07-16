@@ -9,6 +9,9 @@ on:
     branches: [master, main, "claude/control-circuit-simulations-xe3fen"]
     tags: ["v*"]
 
+env:
+  PYTHONUTF8: "1"   # Windows konsolunda Türkçe çıktı için
+
 jobs:
   testler:
     runs-on: ubuntu-latest
