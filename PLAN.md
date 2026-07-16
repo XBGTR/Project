@@ -85,7 +85,7 @@ kumanda-sim/
 │   │   ├── panel.py            # Buton/anahtar etkileşim paneli
 │   │   ├── zaman_cizelgesi.py  # Sinyal-zaman diyagramı (timing diagram)
 │   │   └── editor.py           # Devre kurma/düzenleme modu
-│   └── io/
+│   └── dosya/                  # (planda io/; stdlib adıyla çakışmasın diye dosya/)
 │       ├── yukle_kaydet.py     # JSON okuma/yazma, şema doğrulama
 │       └── rapor.py            # Simülasyon raporu (CSV/metin dışa aktarım)
 └── tests/

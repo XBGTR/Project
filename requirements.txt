@@ -1,0 +1,4 @@
+# Calisma zamani bagimliligi yoktur; tkinter Python ile birlikte gelir
+# (Ubuntu/Debian: sudo apt install python3-tk).
+# Testler icin:
+pytest>=7.0
